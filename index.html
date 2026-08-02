@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DOPE | Fuel The Grind</title>
+<style>
+  :root{
+    --dope-black:#0A0A0A;
+    --dope-accent:#6285ED;
+    --dope-purple:#3B5BDB;
+    --header-bg:#0A0A0A;
+    --body-text:rgba(20,20,20,0.78);
+    --heading-color:#0A0A0A;
+    --foreground:#0A0A0A;
+    --background:#FFFFFF;
+    --btn-bg:#0A0A0A;
+    --btn-text:#FFFFFF;
+    --contrast:#BFBFBF;
+    --neutral-gray:#CFCFCF;
+    --border-light:#EAEAEA;
+    --menu-icon-stroke:#D7D7D7;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-weight:400;
+    font-size:16px;
+    color:var(--body-text);
+    background:var(--background);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4,.heading{
+    font-family:'Arial Black','Helvetica Neue', Arial, sans-serif;
+    font-weight:900;
+    letter-spacing:-0.01em;
+    color:var(--heading-color);
+    margin:0;
+    text-transform:uppercase;
+  }
+  a{text-decoration:none;color:inherit;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+  img{max-width:100%;display:block;}
+  .container{max-width:1280px;margin:0 auto;padding:0 24px;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-family:'Arial Black','Helvetica Neue', Arial, sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:1px;
+    padding:14px 24px;font-size:15px;border-radius:2px;border:2px solid #0A0A0A;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease, opacity .15s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-2px);opacity:0.92;}
+  .btn-dark{background:var(--btn-bg);color:var(--btn-text);border-color:#0A0A0A;}
+  .btn-outline{background:#FFFFFF;color:#0A0A0A;border:2px solid #0A0A0A;}
+  .btn-outline-white{background:transparent;color:#fff;border:2px solid #fff;}
+  .btn-outline-white:hover{background:#fff;color:#0A0A0A;}
+  .btn-accent{background:var(--dope-accent);color:#FFFFFF;border-color:var(--dope-accent);}
+
+  .sale-badge{
+    display:inline-block;background:var(--dope-accent);color:#FFFFFF;font-weight:900;
+    font-size:12px;letter-spacing:0.5px;text-transform:uppercase;padding:4px 10px;border-radius:2px;
+  }
+  .price-old{color:#9A9A9A;text-decoration:line-through;font-weight:400;font-size:15px;margin-left:8px;}
+  .price-new{color:var(--heading-color);font-weight:900;}
+
+  /* ---------- BRAND BAR ---------- */
+  .brand-bar{
+    background:#000;color:#9A9A9A;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;
+    position:fixed;top:0;left:0;right:0;z-index:1001;
+  }
+  .brand-bar .container{display:flex;gap:24px;height:30px;align-items:center;justify-content:center;}
+  .brand-bar a{color:#9A9A9A;transition:color .15s ease;}
+  .brand-bar a:hover{color:var(--dope-accent);}
+  .brand-bar .sep{color:#444;}
+
+  /* ---------- SEARCH ---------- */
+  .search-overlay{
+    position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:1200;
+    opacity:0;pointer-events:none;transition:opacity .18s ease;
+  }
+  .search-overlay.open{opacity:1;pointer-events:auto;}
+  .search-panel{
+    position:fixed;top:0;left:0;right:0;background:#fff;z-index:1201;
+    transform:translateY(-100%);transition:transform .22s ease;
+    box-shadow:0 8px 40px rgba(0,0,0,0.25);
+  }
+  .search-panel.open{transform:translateY(0);}
+  .search-inner{max-width:1280px;margin:0 auto;padding:26px 24px 30px;}
+  .search-field{display:flex;align-items:center;gap:14px;border-bottom:2px solid #0A0A0A;padding-bottom:12px;}
+  .search-field svg{width:22px;height:22px;stroke:#0A0A0A;}
+  .search-field input{
+    flex:1;border:0;outline:0;font-size:22px;font-family:'Helvetica Neue',Arial,sans-serif;
+    color:#0A0A0A;background:transparent;
+  }
+  .search-close{background:none;border:0;cursor:pointer;font-size:12px;font-weight:900;
+    text-transform:uppercase;letter-spacing:.08em;color:#0A0A0A;}
+  .search-close:hover{color:var(--dope-purple);}
+  .search-results{margin-top:18px;max-height:52vh;overflow-y:auto;}
+  .search-hint{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:#8A8A8A;margin-bottom:10px;}
+  .search-item{
+    display:flex;align-items:center;gap:14px;padding:11px 8px;cursor:pointer;border-radius:4px;
+    border-bottom:1px solid #EEE;
+  }
+  .search-item:hover,.search-item.sel{background:#F5F5F5;}
+  .search-item img{width:42px;height:42px;object-fit:contain;background:#F0F0F0;border-radius:3px;}
+  .search-item .si-title{font-weight:700;font-size:15px;color:#0A0A0A;text-transform:none;}
+  .search-item .si-sub{font-size:12px;color:#8A8A8A;text-transform:uppercase;letter-spacing:.06em;}
+  .search-empty{padding:22px 8px;color:#8A8A8A;font-size:14px;}
+
+  /* ---------- NAV ---------- */
+  .navbar{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    background:var(--header-bg);
+    transition:box-shadow .2s ease;
+  }
+  .navbar.scrolled{box-shadow:0 4px 24px rgba(0,0,0,0.4);}
+  .topbar{
+    background:var(--dope-accent);color:#FFFFFF;
+    font-size:12.5px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;
+  }
+  .topbar-inner{
+    display:flex;align-items:center;justify-content:center;gap:28px;
+    height:38px;text-align:center;
+  }
+  .topbar-item{display:flex;align-items:center;gap:8px;white-space:nowrap;}
+  .topbar-item svg{width:14px;height:14px;stroke:#FFFFFF;stroke-width:2.4;fill:none;}
+  .topbar-sep{opacity:.45;}
+  @media(max-width:760px){
+    .topbar-inner{gap:0;height:34px;font-size:11px;}
+    .topbar-item:not(.topbar-primary),.topbar-sep{display:none;}
+  }
+  .nav-inner{
+    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+    height:76px;
+  }
+  .nav-left{display:flex;align-items:center;justify-self:start;}
+  .nav-center{display:flex;justify-content:center;height:100%;}
+  .nav-right{justify-self:end;}
+  .logo-link{display:flex;align-items:center;}
+  .dope-logotype{
+    font-family:'Arial Black','Helvetica Neue',Arial,sans-serif;font-weight:900;font-size:28px;
+    letter-spacing:-0.01em;color:#fff;text-transform:uppercase;display:flex;align-items:baseline;
+  }
+  .dope-logotype .dot{color:var(--dope-accent);}
+  .nav-links{display:flex;gap:30px;justify-content:center;list-style:none;margin:0;padding:0;height:100%;}
+  .nav-item{position:relative;display:flex;align-items:center;height:100%;}
+  .nav-links a.top-link{
+    color:#fff;font-weight:700;font-size:13px;text-transform:uppercase;
+    letter-spacing:0.05em;transition:color .15s ease;position:relative;display:flex;align-items:center;height:100%;
+  }
+  .nav-links a.top-link:hover{color:var(--dope-accent);}
+  .dropdown{
+    position:absolute;top:100%;left:0;background:#fff;min-width:240px;padding:12px 0;
+    box-shadow:0 20px 40px rgba(0,0,0,0.18);border-radius:0 0 6px 6px;
+    opacity:0;pointer-events:none;transform:translateY(-6px);transition:all .18s ease;z-index:50;
+  }
+  .nav-item:hover .dropdown{opacity:1;pointer-events:auto;transform:translateY(0);}
+  .dropdown a{display:block;padding:9px 20px;font-size:14px;color:#0A0A0A;font-weight:600;}
+  .dropdown a:hover{background:#F5F5F5;color:var(--dope-purple);}
+  .nav-right{display:flex;align-items:center;gap:18px;}
+  .icon-btn{position:relative;color:#fff;transition:color .15s ease;}
+  .icon-btn svg{width:22px;height:22px;stroke:#fff;}
+  .icon-btn:hover{color:var(--dope-accent);}
+  .icon-btn:hover svg{stroke:var(--dope-accent);}
+  .cart-badge{
+    position:absolute;top:-2px;right:-4px;background:var(--dope-accent);color:#FFFFFF;
+    font-size:10px;font-weight:900;border-radius:50%;width:16px;height:16px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .hamburger{display:none;color:#fff;}
+  .hamburger svg{width:24px;height:24px;stroke:#fff;}
+  .mobile-menu{
+    display:none;flex-direction:column;background:#0A0A0A;padding:8px 24px 20px;
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{color:#fff;padding:12px 0;font-weight:700;text-transform:uppercase;font-size:14px;
+    border-bottom:1px solid rgba(255,255,255,0.08);}
+  @media(max-width:960px){
+    .nav-center{display:none;}
+    .nav-links{display:none;}
+    .nav-inner{grid-template-columns:auto 1fr;}
+    .hamburger{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;background:var(--dope-black);
+    padding:170px 0 90px;overflow:hidden;
+  }
+  .hero .container{display:flex;align-items:center;gap:56px;flex-wrap:wrap;}
+  .hero-glow{
+    position:absolute;top:-30%;right:-10%;width:640px;height:640px;border-radius:50%;
+    background:radial-gradient(circle, rgba(98,133,237,0.28) 0%, rgba(98,133,237,0) 70%);
+    pointer-events:none;
+  }
+  .hero-text{flex:1 1 460px;position:relative;z-index:2;}
+  .hero-eyebrow{color:var(--dope-accent);font-weight:900;letter-spacing:0.15em;font-size:13px;margin-bottom:16px;text-transform:uppercase;}
+  .hero h1{color:#fff;font-size:clamp(42px,6vw,76px);line-height:0.98;margin-bottom:22px;}
+  .hero h1 .accent-text{color:var(--dope-accent);}
+  .hero p{color:rgba(255,255,255,0.72);font-size:18px;max-width:520px;margin-bottom:32px;line-height:1.5;}
+  .hero-cta{display:flex;gap:16px;flex-wrap:wrap;}
+  .hero-image-wrap{flex:1 1 520px;position:relative;z-index:2;display:flex;justify-content:center;}
+  .hero-image-wrap img{width:100%;max-width:600px;height:auto;border-radius:16px;box-shadow:0 30px 60px rgba(0,0,0,0.55);}
+
+  /* ---------- CATEGORY TILES ---------- */
+  .category-section{padding:80px 0 40px;}
+  .cat-heading{text-align:center;margin-bottom:44px;}
+  .cat-heading h2{font-size:34px;}
+  .cat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;}
+  .cat-tile{
+    cursor:pointer;text-align:center;padding:20px 10px;border:2px solid var(--border-light);border-radius:6px;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .cat-tile:hover{border-color:var(--dope-black);transform:translateY(-4px);}
+  .cat-tile img{height:100px;object-fit:contain;margin:0 auto 12px;}
+  .cat-tile-label{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.03em;}
+  @media(max-width:900px){.cat-grid{grid-template-columns:repeat(3,1fr);}}
+  @media(max-width:520px){.cat-grid{grid-template-columns:repeat(2,1fr);}}
+
+  /* ---------- PRODUCT GRID ---------- */
+  .products-section{padding:40px 0 90px;}
+  .section-heading{text-align:center;margin-bottom:44px;}
+  .section-heading h2{font-size:34px;margin-bottom:10px;}
+  .section-heading p{max-width:560px;margin:0 auto;}
+  .product-scroll{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:26px;
+  }
+  @media(max-width:960px){.product-scroll{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.product-scroll{grid-template-columns:1fr;}}
+  .product-card{
+    position:relative;border:2px solid var(--border-light);border-radius:8px;padding:26px 22px 22px;
+    text-align:center;cursor:pointer;transition:border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+    background:#fff;
+  }
+  .product-card:hover{border-color:var(--dope-black);transform:translateY(-4px);box-shadow:0 18px 34px rgba(0,0,0,0.10);}
+  .product-card .cat-tag{
+    font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--dope-purple);margin-bottom:8px;
+  }
+  .product-card img{height:210px;object-fit:contain;margin:0 auto 18px;}
+  .product-card h4{font-size:16px;margin-bottom:6px;text-transform:none;letter-spacing:0;}
+  .product-card .unit{font-size:12px;color:#9A9A9A;margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em;}
+  .product-card .price{margin-bottom:16px;font-size:18px;}
+  .badge-corner{position:absolute;top:16px;left:16px;}
+
+  /* ---------- FEATURE SPLIT ---------- */
+  .feature-split{display:flex;flex-wrap:wrap;background:var(--dope-black);}
+  .feature-split .img-half{flex:1 1 420px;min-height:420px;background:#111;display:flex;align-items:center;justify-content:center;}
+  .feature-split .img-half img{max-height:340px;object-fit:contain;}
+  .feature-split .text-half{flex:1 1 420px;padding:70px 56px;color:#fff;display:flex;flex-direction:column;justify-content:center;gap:22px;}
+  .feature-split h2{color:#fff;font-size:36px;}
+  .feature-split p{color:rgba(255,255,255,0.72);font-size:16px;line-height:1.6;max-width:480px;}
+
+  /* ---------- NEWSLETTER ---------- */
+  .newsletter{background:var(--dope-accent);padding:70px 0;text-align:center;}
+  .newsletter h2{font-size:32px;margin-bottom:12px;}
+  .newsletter p{margin-bottom:28px;color:rgba(10,10,10,0.75);}
+  .newsletter-form{display:flex;gap:12px;max-width:440px;margin:0 auto;flex-wrap:wrap;justify-content:center;}
+  .newsletter-form input{
+    flex:1;min-width:220px;padding:14px 16px;border:2px solid #0A0A0A;border-radius:2px;font-size:15px;background:#fff;
+  }
+  .newsletter-form input:focus{outline:none;border-color:#0A0A0A;}
+  .newsletter-form .btn-outline-white{background:#0A0A0A;color:#fff;border-color:#0A0A0A;}
+  .newsletter-form .btn-outline-white:hover{background:#fff;color:#0A0A0A;}
+  .newsletter-note{margin-top:16px;color:#0A0A0A;font-size:13px;font-weight:900;display:none;}
+  .newsletter-note.show{display:block;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--header-bg);color:rgba(255,255,255,0.6);padding:56px 0 24px;}
+  .footer-logo{margin-bottom:40px;}
+  .footer-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:32px;margin-bottom:48px;}
+  .footer-grid h5{font-family:'Arial Black',Arial,sans-serif;color:#fff;font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:18px;}
+  .footer-grid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;}
+  .footer-grid a{font-size:13px;transition:color .15s ease;}
+  .footer-grid a:hover{color:var(--dope-accent);}
+  .footer-bottom{border-top:1px solid #2a2a2a;padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;}
+  @media(max-width:900px){.footer-grid{grid-template-columns:repeat(2,1fr);}}
+
+  /* ---------- PAGE / BREADCRUMB ---------- */
+  .page{display:none;}
+  .page.active{display:block;}
+  .breadcrumb{padding:100px 0 20px;font-size:13px;color:#9A9A9A;}
+  .breadcrumb a:hover{color:var(--dope-purple);}
+  .page-header{background:var(--dope-black);padding:150px 0 50px;}
+  .page-header h1{color:#fff;font-size:40px;margin-bottom:14px;}
+  .page-header p{color:rgba(255,255,255,0.7);font-size:16px;max-width:640px;}
+  .content-section{padding:60px 0 90px;}
+  .block-title{font-size:22px;margin:36px 0 16px;}
+  .block-title:first-child{margin-top:0;}
+
+  /* ---------- PRODUCT DETAIL ---------- */
+  .product-detail{padding-bottom:20px;}
+  .pd-layout{display:flex;gap:56px;flex-wrap:wrap;}
+  .pd-gallery{flex:1 1 420px;}
+  .pd-main-image{background:#F6F6F6;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:40px;min-height:420px;}
+  .pd-main-image img{max-height:400px;object-fit:contain;transition:opacity .12s ease;}
+  .pd-thumbs{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap;}
+  .pd-thumb{
+    width:72px;height:72px;border:2px solid var(--border-light);border-radius:6px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;padding:6px;background:#fff;
+  }
+  .pd-thumb img{max-width:100%;max-height:100%;object-fit:contain;}
+  .pd-thumb.active{border-color:var(--dope-accent);}
+  .pd-info{flex:1 1 420px;}
+  .pd-badges{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
+  .servings-badge{background:#F1F1F1;color:#0A0A0A;font-size:12px;font-weight:700;padding:4px 10px;border-radius:2px;text-transform:uppercase;}
+  .pd-info h1{font-size:32px;margin-bottom:10px;text-transform:none;letter-spacing:0;}
+  .pd-stars{margin-bottom:14px;color:var(--dope-accent);font-size:14px;}
+  .pd-price-row{margin-bottom:18px;font-size:26px;}
+  .desc{margin-bottom:24px;font-size:15px;line-height:1.6;}
+  .pd-label{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;color:#0A0A0A;}
+  .flavor-pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px;}
+  .flavor-pill{
+    padding:10px 16px;border:2px solid var(--border-light);border-radius:20px;font-size:13px;font-weight:700;
+    transition:all .15s ease;
+  }
+  .flavor-pill.selected{border-color:var(--dope-purple);background:rgba(124,58,237,0.06);color:var(--dope-purple);}
+  .qty-row{margin-bottom:24px;}
+  .qty-selector{display:inline-flex;align-items:center;border:2px solid var(--border-light);border-radius:4px;}
+  .qty-selector button{width:40px;height:40px;font-size:18px;font-weight:700;}
+  .qty-val{width:36px;text-align:center;font-weight:700;}
+  .add-cart-btn{width:100%;padding:16px;font-size:15px;margin-bottom:24px;}
+  .add-cart-btn.added{background:var(--dope-accent);border-color:var(--dope-accent);color:#0A0A0A;}
+  .trust-row{display:flex;gap:22px;flex-wrap:wrap;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;}
+  .trust-item{display:flex;align-items:center;gap:6px;}
+  .trust-row svg{width:18px;height:18px;color:var(--dope-purple);}
+
+  .pd-overview{padding:80px 0;background:#FAFAFA;}
+
+  /* ---------- LIFESTYLE ---------- */
+  .ls-banner{position:relative;height:460px;overflow:hidden;margin:0 0 0 0;}
+  .ls-banner img{width:100%;height:100%;object-fit:cover;object-position:center 40%;filter:saturate(1.05);}
+  .ls-banner .ls-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+    padding:0 8vw;background:linear-gradient(90deg,rgba(10,10,10,.88) 0%,rgba(10,10,10,.55) 45%,rgba(10,10,10,.1) 100%);}
+  .ls-banner h2{font-size:clamp(30px,5vw,58px);line-height:.95;letter-spacing:-.02em;text-transform:uppercase;margin:0 0 14px;color:#fff;max-width:14ch;}
+  .ls-banner h2 span{color:var(--dope-accent);}
+  .ls-banner p{color:#C9CDD4;max-width:46ch;font-size:16px;margin:0 0 24px;}
+  .ls-duo{display:grid;grid-template-columns:1.15fr .85fr;gap:0;align-items:stretch;}
+  .ls-duo .ls-img{position:relative;min-height:420px;overflow:hidden;}
+  .ls-duo .ls-img img{width:100%;height:100%;object-fit:cover;}
+  .ls-duo .ls-copy{background:#0F0F10;padding:56px 6vw;display:flex;flex-direction:column;justify-content:center;}
+  .ls-duo .ls-copy h3{font-size:clamp(24px,3vw,38px);text-transform:uppercase;line-height:1;margin:0 0 16px;color:#fff;}
+  .ls-duo .ls-copy p{color:#9AA0A8;margin:0 0 12px;font-size:15px;line-height:1.65;}
+  .ls-stats{display:flex;gap:34px;margin-top:22px;flex-wrap:wrap;}
+  .ls-stats div b{display:block;font-size:30px;color:var(--dope-accent);line-height:1;}
+  .ls-stats div span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7A8089;}
+  @media(max-width:900px){.ls-duo{grid-template-columns:1fr;}.ls-banner{height:360px;}.ls-duo .ls-img{min-height:280px;}}
+  .lifestyle-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:56px;}
+  .lifestyle-row img{width:100%;height:260px;object-fit:contain;background:#fff;border-radius:8px;padding:20px;}
+  @media(max-width:900px){.lifestyle-row{grid-template-columns:1fr;}}
+  .overview-text{max-width:820px;margin:0 auto 50px;text-align:center;}
+  .overview-text h2{font-size:30px;margin-bottom:18px;}
+  .overview-text p{font-size:16px;line-height:1.7;}
+  .features-heading{text-align:center;font-size:13px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--dope-purple);margin-bottom:28px;}
+  .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;max-width:1000px;margin:0 auto;}
+  @media(max-width:900px){.features-grid{grid-template-columns:1fr;}}
+  .feature-item .fnum{color:var(--dope-purple);font-weight:900;font-size:13px;margin-bottom:10px;}
+  .feature-item h4{font-size:17px;margin-bottom:8px;text-transform:none;letter-spacing:0;}
+  .feature-item p{font-size:14px;line-height:1.6;}
+
+  .accordions{max-width:900px;margin:0 auto;padding:70px 24px;}
+  .accordion-item{border-bottom:1px solid var(--border-light);}
+  .accordion-head{display:flex;justify-content:space-between;align-items:center;padding:22px 0;cursor:pointer;}
+  .accordion-head h3{font-size:17px;text-transform:none;letter-spacing:0;}
+  .accordion-head .plus{font-size:22px;font-weight:300;transition:transform .2s ease;}
+  .accordion-item.open .plus{transform:rotate(45deg);color:var(--dope-purple);}
+  .accordion-body{max-height:0;overflow:hidden;transition:max-height .25s ease;}
+  .accordion-item.open .accordion-body{max-height:900px;}
+  .accordion-body-inner{padding-bottom:22px;font-size:14.5px;line-height:1.7;}
+
+  .feature-bar{background:var(--dope-black);padding:34px 0;}
+  .feature-bar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;}
+  .feature-bar-item h4{color:#fff;font-size:14px;letter-spacing:.02em;}
+  @media(max-width:900px){.feature-bar-grid{grid-template-columns:repeat(2,1fr);}}
+
+  /* ---------- INFO TABLE / PRICING ---------- */
+  .info-table{width:100%;border-collapse:collapse;margin-bottom:8px;}
+  .info-table th,.info-table td{padding:12px 14px;border-bottom:1px solid var(--border-light);text-align:left;font-size:14px;}
+  .info-table th{font-weight:900;text-transform:uppercase;font-size:12px;letter-spacing:.05em;color:#8A8A8A;}
+  .inline-shot{margin:36px 0;border-radius:8px;max-width:420px;background:#FAFAFA;padding:20px;}
+  .badge-row{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap;}
+  .diet-badge{background:#F1F1F1;color:#0A0A0A;font-size:12px;font-weight:700;padding:6px 12px;border-radius:20px;text-transform:uppercase;}
+  .contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:56px;}
+  @media(max-width:900px){.contact-layout{grid-template-columns:1fr;}}
+  .contact-info-block p{margin:4px 0;font-size:15px;}
+
+  .pricing-table{width:100%;border-collapse:collapse;margin:24px 0;}
+  .pricing-table th,.pricing-table td{padding:14px;border-bottom:1px solid var(--border-light);text-align:left;font-size:14.5px;}
+  .pricing-table th{text-transform:uppercase;font-size:12px;letter-spacing:.05em;color:#8A8A8A;}
+  .pricing-table tr.best-value{background:rgba(98,133,237,0.14);}
+  .pricing-table .savings{color:var(--dope-purple);font-weight:700;}
+
+  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-bottom:50px;}
+  @media(max-width:900px){.steps-grid{grid-template-columns:1fr;}}
+  .step-item .step-num{
+    width:36px;height:36px;border-radius:50%;background:var(--dope-black);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:900;margin-bottom:14px;
+  }
+  .step-item h4{font-size:16px;margin-bottom:8px;text-transform:none;}
+  .step-item p{font-size:14px;line-height:1.6;}
+
+  .warning-box{
+    background:#fff;border:2px solid var(--dope-purple);border-radius:8px;padding:28px 28px;margin-bottom:24px;
+  }
+  .warning-box p{margin:0 0 12px;font-size:14.5px;line-height:1.6;}
+  .warning-box p:last-child{margin-bottom:0;}
+
+  .site-form{max-width:720px;}
+  .form-row{display:flex;gap:20px;flex-wrap:wrap;}
+  .form-row-3{gap:16px;}
+  .form-group{flex:1 1 220px;margin-bottom:18px;}
+  .form-group label{display:block;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px;}
+  .form-group input,.form-group select,.form-group textarea{
+    width:100%;padding:12px 14px;border:2px solid var(--border-light);border-radius:4px;font-size:15px;font-family:inherit;
+  }
+  .form-group textarea{min-height:110px;resize:vertical;}
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--dope-black);}
+  .confirm-block{
+    display:none;background:#F7F7F7;border-left:4px solid var(--dope-accent);padding:20px 24px;margin-top:24px;
+  }
+  .confirm-block.show{display:block;}
+  .plain-list{padding-left:20px;line-height:1.9;font-size:15px;}
+  .track-form{max-width:460px;}
+  .track-status{display:none;background:#F7F7F7;border-left:4px solid var(--dope-purple);padding:20px 24px;margin-top:24px;}
+  .track-status.show{display:block;}
+
+  /* ---------- CART ---------- */
+  .cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:1300;opacity:0;pointer-events:none;transition:opacity .2s ease;}
+  .cart-overlay.open{opacity:1;pointer-events:auto;}
+  .cart-panel{
+    position:fixed;top:0;right:0;bottom:0;width:420px;max-width:92vw;background:#fff;z-index:1301;
+    transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,0.2);
+  }
+  .cart-panel.open{transform:translateX(0);}
+  .cart-header{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--border-light);}
+  .cart-header h3{font-size:17px;text-transform:none;}
+  .cart-close{font-size:26px;line-height:1;color:#0A0A0A;}
+  .cart-shipping{background:#F1F1F1;text-align:center;font-size:12px;font-weight:700;padding:10px;text-transform:uppercase;letter-spacing:.03em;}
+  .cart-items{flex:1;overflow-y:auto;padding:8px 24px;}
+  .cart-empty{padding:60px 0;text-align:center;color:#9A9A9A;font-size:15px;}
+  .cart-item{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid var(--border-light);}
+  .cart-item img{width:64px;height:64px;object-fit:contain;background:#F6F6F6;border-radius:6px;padding:6px;}
+  .cart-item-info{flex:1;}
+  .cart-item-info h4{font-size:14px;margin-bottom:4px;text-transform:none;letter-spacing:0;}
+  .cart-item-info .flavor{font-size:12px;color:#9A9A9A;margin-bottom:8px;}
+  .cart-item-row{display:flex;justify-content:space-between;align-items:center;}
+  .cart-qty{display:flex;align-items:center;border:1px solid var(--border-light);border-radius:4px;}
+  .cart-qty button{width:26px;height:26px;font-size:14px;}
+  .cart-qty .val{width:24px;text-align:center;font-size:13px;}
+  .cart-item-price{font-weight:700;font-size:13px;}
+  .cart-remove{background:none;font-size:11px;color:var(--dope-purple);text-decoration:underline;font-weight:700;margin-top:8px;}
+  .cart-footer{border-top:1px solid var(--border-light);padding:20px 24px 28px;}
+  .cart-subtotal{display:flex;justify-content:space-between;font-weight:900;font-size:16px;margin-bottom:16px;}
+  .cart-footer .btn{width:100%;}
+
+  .toast{
+    position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:#0A0A0A;color:#fff;padding:14px 24px;border-radius:6px;font-size:14px;font-weight:700;
+    z-index:1400;opacity:0;pointer-events:none;transition:all .25s ease;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span class="topbar-item topbar-primary"><svg viewBox="0 0 24 24"><path d="M1 3h13v13H1zM14 8h4l3 3v5h-7zM5.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm12 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/></svg>Gratis verzending vanaf € 60,-</span>
+      <span class="topbar-sep">•</span>
+      <span class="topbar-item"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Voor 22:00 besteld, morgen in huis</span>
+      <span class="topbar-sep">•</span>
+      <span class="topbar-item"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/></svg>Officieel Dope Nederland</span>
+    </div>
+  </div>
+  <div class="container nav-inner">
+    <div class="nav-left">
+      <a href="#home" class="logo-link" aria-label="DOPE Home">
+        <span class="dope-logotype">DOPE<span class="dot">!</span></span>
+      </a>
+    </div>
+    <div class="nav-center">
+      <ul class="nav-links">
+        <li class="nav-item">
+          <a href="#product?id=pre-workout-shot" class="top-link">Supplements</a>
+          <div class="dropdown">
+            <a href="#product?id=pre-workout-shot">Pre-Workout Shot</a>
+            <a href="#product?id=eaa-zero">EAA Zero</a>
+            <a href="#product?id=creatine-monohydrate">Creatine Monohydrate</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a href="#product?id=metal-shaker" class="top-link">Gear</a>
+          <div class="dropdown">
+            <a href="#product?id=metal-shaker">Metal Shaker</a>
+            <a href="#product?id=metal-cup">Metal Cup</a>
+            <a href="#product?id=metal-waterjug">Metal Waterjug</a>
+          </div>
+        </li>
+        <li class="nav-item"><a href="#products-grid" class="top-link">Shop All</a></li>
+        <li class="nav-item"><a href="#volume-pricing" class="top-link">Bulk Orders</a></li>
+        <li class="nav-item"><a href="#contact" class="top-link">Contact</a></li>
+      </ul>
+    </div>
+    <div class="nav-right">
+      <button class="icon-btn" id="searchToggle" aria-label="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="icon-btn" id="cartToggle" aria-label="cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293A1 1 0 0 0 5.414 17H17M9 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
+        <span class="cart-badge" id="cartBadge" style="display:none;">0</span>
+      </button>
+      <button class="hamburger" id="hamburgerBtn" aria-label="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#product?id=pre-workout-shot">Pre-Workout Shot</a>
+    <a href="#product?id=eaa-zero">EAA Zero</a>
+    <a href="#product?id=creatine-monohydrate">Creatine Monohydrate</a>
+    <a href="#product?id=metal-shaker">Metal Shaker</a>
+    <a href="#product?id=metal-cup">Metal Cup</a>
+    <a href="#product?id=metal-waterjug">Metal Waterjug</a>
+    <a href="#volume-pricing">Bulk Orders</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ============ HOMEPAGE ============ -->
+  <section class="page active" id="page-home">
+
+    <div class="hero">
+      <div class="hero-glow"></div>
+      <div class="container">
+        <div class="hero-text">
+          <div class="hero-eyebrow">DOPE &mdash; Fuel The Grind</div>
+          <h1>NO SHORTCUTS.<br/><span class="accent-text">JUST DOPE.</span></h1>
+          <p>Streetwear-geïnspireerde supplementen en gear voor wie alles geeft. Pre-workout, aminozuren, creatine en metal drinkware &mdash; gemaakt om op te vallen en te presteren.</p>
+          <div class="hero-cta">
+            <a href="#products-grid" class="btn btn-accent">Shop De Range</a>
+            <a href="#volume-pricing" class="btn btn-outline-white">Bulk Orders</a>
+          </div>
+        </div>
+        <div class="hero-image-wrap">
+          <img src="./assets/img/creatine-hero.png" alt="DOPE Creatine Monohydrate" />
+        </div>
+      </div>
+    </div>
+
+    <div class="category-section">
+      <div class="container">
+        <div class="cat-heading">
+          <h2>Kies Je Categorie</h2>
+        </div>
+        <div class="cat-grid" id="catGrid"></div>
+      </div>
+    </div>
+
+    <div class="products-section" id="products-grid">
+      <div class="container">
+        <div class="section-heading">
+          <h2>De DOPE Range</h2>
+          <p>Zes producten, één attitude. Van pre-workout shots tot metal drinkware &mdash; alles in het DOPE-arsenaal.</p>
+        </div>
+        <div class="product-scroll" id="productScroll"></div>
+      </div>
+    </div>
+
+    <div class="feature-split">
+      <div class="img-half">
+        <img src="./assets/img/metal-shaker-hero.png" alt="DOPE Metal Shaker" />
+      </div>
+      <div class="text-half">
+        <h2>Built Different</h2>
+        <p>DOPE staat voor onvervalste intensiteit: supplementen zonder poespas en gear die de training overleeft. Elk product is ontworpen voor wie liever hard traint dan hard praat.</p>
+        <div>
+          <a href="#products-grid" class="btn btn-accent">Bekijk Alle Producten</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ls-banner">
+      <img src="./assets/img/lifestyle-deadlift.jpg" alt="Zware deadlift in de gym" />
+      <div class="ls-overlay">
+        <h2>Train <span>Zonder</span> Excuses</h2>
+        <p>Geen fillers, geen marketingpraat. DOPE maakt formules voor de sets waar het écht om draait &mdash; de laatste drie.</p>
+        <a href="#products-grid" class="btn btn-accent">Shop De Line-Up</a>
+      </div>
+    </div>
+
+    <div class="ls-duo">
+      <div class="ls-img"><img src="./assets/img/lifestyle-prep.jpg" alt="Pre-workout voorbereiding" /></div>
+      <div class="ls-copy">
+        <h3>Klaar Voor De Eerste Rep</h3>
+        <p>Elke DOPE-formule is volledig gedoseerd en transparant gelabeld. Je weet precies wat er in je shaker gaat en waarom.</p>
+        <p>Officieel geleverd vanuit Nederland, voor 22:00 besteld is morgen in huis.</p>
+        <div class="ls-stats">
+          <div><b>100%</b><span>Transparant Label</span></div>
+          <div><b>24u</b><span>Levering NL</span></div>
+          <div><b>0</b><span>Verborgen Blends</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="newsletter">
+      <div class="container">
+        <h2>20% Korting Op Je Eerste Order</h2>
+        <p>Schrijf je in voor de DOPE-nieuwsbrief en ontvang exclusieve deals en drops.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input name="Vul je e-mailadres in" type="email" placeholder="Vul je e-mailadres in" required />
+          <button type="submit" class="btn btn-outline-white">Aanmelden</button>
+        </form>
+        <div class="newsletter-note" id="newsletterNote">Bedankt! Check je inbox voor je code.</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ PRODUCT PAGE (generic, driven by PRODUCTS[currentId]) ============ -->
+  <section class="page" id="page-product">
+    <div class="container breadcrumb">
+      <a href="#home">Home</a> / <a href="#products-grid">Shop All</a> / <span id="pdBreadcrumb">Product</span>
+    </div>
+    <div class="container product-detail">
+      <div class="pd-layout">
+        <div class="pd-gallery">
+          <div class="pd-main-image">
+            <img id="pdMainImage" src="" alt="DOPE product" />
+          </div>
+          <div class="pd-thumbs" id="pdThumbs"></div>
+        </div>
+        <div class="pd-info">
+          <div class="pd-badges" id="pdBadges"></div>
+          <h1 id="pdName">Product Name</h1>
+          <div class="pd-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span style="color:rgba(26,26,26,0.5);font-size:12px;">(reviews via Body &amp; Shape Store)</span></div>
+          <div class="pd-price-row">
+            <span class="price-new" id="pdPrice">&euro; 0,00</span>
+            <span style="font-size:14px;color:#9A9A9A;margin-left:10px;" id="pdUnit"></span>
+          </div>
+          <p class="desc" id="pdDesc">Description</p>
+
+          <div id="pdFlavorBlock">
+            <div class="pd-label" id="pdFlavorLabel">Flavor</div>
+            <div class="flavor-pills" id="flavorPills"></div>
+          </div>
+
+          <div class="qty-row">
+            <div>
+              <div class="pd-label">Aantal</div>
+              <div class="qty-selector">
+                <button id="qtyMinus">&minus;</button>
+                <span class="qty-val" id="qtyVal">1</span>
+                <button id="qtyPlus">+</button>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-dark add-cart-btn" id="addToCartBtn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293A1 1 0 0 0 5.414 17H17M9 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
+            Toevoegen Aan Winkelmand
+          </button>
+
+          <div class="trust-row">
+            <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Officieel DOPE</div>
+            <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Snel Verzonden</div>
+            <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Dope Nederland</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pd-overview">
+      <div class="container">
+        <div class="overview-text">
+          <h2>Product Overview</h2>
+          <p id="pdOverview">Overview text.</p>
+        </div>
+        <div class="features-heading">Belangrijkste Voordelen</div>
+        <div class="features-grid" id="featuresGrid"></div>
+      </div>
+    </div>
+
+    <div class="accordions" id="accordions">
+      <div class="accordion-item">
+        <div class="accordion-head">
+          <h3 id="accTitle1">Ingredi&euml;nten</h3><span class="plus">+</span>
+        </div>
+        <div class="accordion-body"><div class="accordion-body-inner" id="accBody1"></div></div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-head">
+          <h3 id="accTitle2">Voedingswaarden</h3><span class="plus">+</span>
+        </div>
+        <div class="accordion-body"><div class="accordion-body-inner" id="accBody2"></div></div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-head">
+          <h3 id="accTitle3">Gebruik &amp; Waarschuwing</h3><span class="plus">+</span>
+        </div>
+        <div class="accordion-body"><div class="accordion-body-inner" id="accBody3"></div></div>
+      </div>
+    </div>
+
+    <div class="feature-bar">
+      <div class="container">
+        <div class="feature-bar-grid">
+          <div class="feature-bar-item"><h4>No-Nonsense Formules</h4></div>
+          <div class="feature-bar-item"><h4>Streetwear Attitude</h4></div>
+          <div class="feature-bar-item"><h4>Built For The Grind</h4></div>
+          <div class="feature-bar-item"><h4>Kwaliteit Gegarandeerd</h4></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INGREDIENTS ============ -->
+  <section class="page" id="page-ingredients">
+    <div class="page-header"><div class="container">
+      <h1>Ingredi&euml;nten</h1>
+      <p>Volledige transparantie over wat er in elk DOPE-supplement zit.</p>
+    </div></div>
+    <div class="container content-section">
+      <h2 class="block-title">DOPE! Pre-Workout Shot</h2>
+      <p>De DOPE! Pre-Workout Shot is een ready-to-drink shot van 60 ml met een geconcentreerde energie- en focusblend, inclusief cafe&iuml;ne, bèta-alanine en citrulline. Geen gedoe met shakers &mdash; open, drink, train.</p>
+      <table class="info-table">
+        <thead><tr><th>Ingredi&euml;nt</th><th>Functie</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Cafe&iuml;ne Anhydrous</strong></td><td>Snelwerkende energie- en focusboost.</td></tr>
+          <tr><td><strong>Bèta-Alanine</strong></td><td>Vertraagt spiervermoeidheid tijdens intensieve sets.</td></tr>
+          <tr><td><strong>L-Citrulline</strong></td><td>Ondersteunt doorbloeding voor een sterkere pump.</td></tr>
+          <tr><td><strong>Taurine</strong></td><td>Ondersteunt focus en herstel tijdens de training.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 class="block-title">DOPE! EAA Zero</h2>
+      <p>Essentieel aminozuurmengsel (L-leucine, L-lysine HCL, L-valine, L-isoleucine, L-threonine, L-methionine, L-fenylalanine, L-tryptofaan), verrijkt met vitamine B6. Beschikbaar in Sour Cherry, Strawberry &amp; Raspberry, Waldmeister en Watermelon &mdash; alle smaken zijn suikervrij, veganistisch en glutenvrij.</p>
+      <table class="info-table">
+        <thead><tr><th>Ingredi&euml;nt</th><th>Functie</th></tr></thead>
+        <tbody>
+          <tr><td><strong>L-Leucine (BCAA)</strong></td><td>Stimuleert spiereiwitsynthese.</td></tr>
+          <tr><td><strong>L-Isoleucine &amp; L-Valine (BCAA)</strong></td><td>Ondersteunen spierherstel en energie tijdens training.</td></tr>
+          <tr><td><strong>Pyridoxine HCL (Vitamine B6)</strong></td><td>Draagt bij aan een normaal eiwit- en glycogeenmetabolisme.</td></tr>
+          <tr><td><strong>Zoetstof (Sucralose)</strong></td><td>Suikervrije zoetheid.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 class="block-title">DOPE! Creatine Monohydrate</h2>
+      <p>100% zuiver creatinemonohydraat, GGO-vrij en vrij van zware metalen. Geen vulmiddelen, geen smaakstoffen &mdash; alleen de klassieke 5g dosis per portie.</p>
+      <table class="info-table">
+        <thead><tr><th>Ingredi&euml;nt</th><th>Functie</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Creatinemonohydraat</strong></td><td>Ondersteunt kracht en herstel bij korte, intensieve inspanning.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 class="block-title">Metal Gear (Shaker, Cup &amp; Waterjug)</h2>
+      <p>Onze metal drinkware is gemaakt van roestvrij staal met een dubbele wand voor isolatie, een lekvrije dop en een mat coating in de DOPE-kleuren. Geen ingredi&euml;nten &mdash; wel gebouwd om jarenlang mee te gaan.</p>
+
+      <div style="margin-top:8px;">
+        <a href="#products-grid" class="btn btn-dark">Shop De Range</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NUTRITION ============ -->
+  <section class="page" id="page-nutrition">
+    <div class="page-header"><div class="container">
+      <h1>Voedingswaarden</h1>
+      <p>De supplement-facts van elk DOPE-product op een rij.</p>
+    </div></div>
+    <div class="container content-section">
+      <div class="contact-layout">
+        <div>
+          <h2 class="block-title">DOPE! Pre-Workout Shot (per 60 ml shot)</h2>
+          <table class="info-table">
+            <tbody>
+              <tr><td><strong>Porties per doos</strong></td><td>12</td></tr>
+              <tr><td><strong>Cafe&iuml;ne</strong></td><td>&plusmn;200 mg</td></tr>
+              <tr><td><strong>Suiker</strong></td><td>0 g</td></tr>
+            </tbody>
+          </table>
+          <h2 class="block-title">DOPE! EAA Zero (per 10 g portie)</h2>
+          <table class="info-table">
+            <tbody>
+              <tr><td><strong>Energie</strong></td><td>&plusmn;35&ndash;36 kcal</td></tr>
+              <tr><td><strong>Eiwitten</strong></td><td>7,44 g</td></tr>
+              <tr><td><strong>Koolhydraten</strong></td><td>&plusmn;0,13&ndash;0,14 g</td></tr>
+              <tr><td><strong>Suikers</strong></td><td>0 g</td></tr>
+              <tr><td><strong>Vitamine B6</strong></td><td>0,01 g (714% RI)</td></tr>
+              <tr><td><strong>Porties per verpakking</strong></td><td>30</td></tr>
+            </tbody>
+          </table>
+          <div class="badge-row">
+            <span class="diet-badge">Vegan</span>
+            <span class="diet-badge">Gluten-Free</span>
+            <span class="diet-badge">Sugar-Free</span>
+          </div>
+        </div>
+        <div>
+          <h2 class="block-title">DOPE! Creatine Monohydrate (per 5 g portie)</h2>
+          <table class="info-table">
+            <tbody>
+              <tr><td><strong>Creatinemonohydraat</strong></td><td>5 g</td></tr>
+              <tr><td><strong>Porties per verpakking</strong></td><td>142 (bij 3,5g gem.)</td></tr>
+              <tr><td><strong>Aanbevolen dagelijkse inname</strong></td><td>3&ndash;5 g</td></tr>
+            </tbody>
+          </table>
+          <h2 class="block-title">Allergeneninformatie</h2>
+          <p>Zie de vetgedrukte ingredi&euml;nten per product op de Ingredi&euml;nten-pagina en het etiket op de verpakking voor de meest actuele informatie.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW TO USE ============ -->
+  <section class="page" id="page-how-to-use">
+    <div class="page-header"><div class="container">
+      <h1>Hoe Te Gebruiken</h1>
+      <p>Haal het maximale uit elk DOPE-product met deze richtlijnen.</p>
+    </div></div>
+    <div class="container content-section">
+      <div class="steps-grid">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <h4>Pre-Workout Shot</h4>
+          <p>Drink 1 shot (60 ml) 15&ndash;20 minuten voor je training. Niet combineren met andere cafe&iuml;nehoudende producten.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <h4>EAA Zero</h4>
+          <p>Los dagelijks 10 g (1 maatschep) op in 500 ml koud water, tijdens of na de training.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <h4>Creatine Monohydrate</h4>
+          <p>Neem dagelijks 3&ndash;5 g (&plusmn;1 theelepel) met water of je favoriete drank, elke dag &mdash; ook op rustdagen.</p>
+        </div>
+      </div>
+      <h2 class="block-title">Gear Onderhoud</h2>
+      <p>Spoel de Metal Shaker, Metal Cup en Metal Waterjug na elk gebruik met warm water en mild afwasmiddel. Niet geschikt voor de vaatwasser i.v.m. de mat gecoate afwerking.</p>
+      <h2 class="block-title">Combineren</h2>
+      <p>De DOPE! Pre-Workout Shot kan gecombineerd worden met EAA Zero of Creatine Monohydrate, maar combineer nooit twee cafe&iuml;nehoudende producten op dezelfde dag.</p>
+    </div>
+  </section>
+
+  <!-- ============ WARNINGS ============ -->
+  <section class="page" id="page-warnings">
+    <div class="page-header"><div class="container">
+      <h1>Waarschuwingen</h1>
+      <p>Lees dit aandachtig door voordat je een DOPE-supplement gebruikt.</p>
+    </div></div>
+    <div class="container content-section">
+      <div class="warning-box">
+        <p><strong>Niet bedoeld voor personen onder de 18 jaar.</strong> Gebruik niet tijdens zwangerschap of borstvoeding.</p>
+        <p>Raadpleeg een arts voordat je dit product gebruikt als je medicatie gebruikt, onder behandeling staat, of een bestaande medische aandoening hebt.</p>
+        <p>De DOPE! Pre-Workout Shot bevat cafe&iuml;ne &mdash; gebruik niet meer dan 1 shot per 24 uur en combineer niet met andere cafe&iuml;nebronnen.</p>
+        <p>Voedingssupplementen zijn geen vervanging voor een gevarieerde en evenwichtige voeding of een gezonde levensstijl.</p>
+        <p><strong>Buiten bereik van kinderen bewaren.</strong> Koel, droog en donker bewaren.</p>
+      </div>
+      <a href="#faq" class="btn btn-outline">Lees Meer In Onze FAQ</a>
+    </div>
+  </section>
+
+  <!-- ============ VOLUME PRICING ============ -->
+  <section class="page" id="page-volume-pricing">
+    <div class="page-header"><div class="container">
+      <h1>Volume Pricing</h1>
+      <p>Meer bestellen, meer besparen. Transparante staffelprijzen voor retailers, gyms en resellers &mdash; excl. BTW.</p>
+    </div></div>
+    <div class="container content-section">
+      <p>Alle tiers hieronder gelden per unit, excl. BTW, en zijn van toepassing op de gehele DOPE-range (Pre-Workout Shot, EAA Zero, Creatine Monohydrate, Metal Shaker, Metal Cup, Metal Waterjug).</p>
+      <table class="pricing-table">
+        <thead><tr><th>Aantal</th><th>Korting</th><th>Voorbeeld (EAA Zero, RRP &euro;17,99)</th></tr></thead>
+        <tbody id="volumePricingBody"></tbody>
+      </table>
+      <div style="margin-top:8px;display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="#request-quote" class="btn btn-dark">Offerte Aanvragen</a>
+        <a href="#resellers" class="btn btn-outline">Reseller Info</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REQUEST A QUOTE ============ -->
+  <section class="page" id="page-request-quote">
+    <div class="page-header"><div class="container">
+      <h1>Offerte Aanvragen</h1>
+      <p>Vertel ons wat je nodig hebt en ons team komt met een offerte op maat.</p>
+    </div></div>
+    <div class="container content-section">
+      <form class="site-form" id="quoteForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="quoteCompany">Bedrijfsnaam</label>
+            <input name="Bedrijfsnaam" type="text" id="quoteCompany" required />
+          </div>
+          <div class="form-group">
+            <label for="quoteKvk">KvK-nummer</label>
+            <input name="KvK-nummer" type="text" id="quoteKvk" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="quoteContact">Contactpersoon</label>
+            <input name="Contactpersoon" type="text" id="quoteContact" required />
+          </div>
+          <div class="form-group">
+            <label for="quoteEmail">E-mail</label>
+            <input name="E-mail" type="email" id="quoteEmail" required />
+          </div>
+          <div class="form-group">
+            <label for="quotePhone">Telefoon</label>
+            <input name="Telefoon" type="tel" id="quotePhone" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="quoteProduct">Product</label>
+          <select name="Product" id="quoteProduct"></select>
+        </div>
+        <div class="form-group">
+          <label for="quoteQty">Aantal</label>
+          <select name="Aantal" id="quoteQty">
+            <option value="1-5">1&ndash;5 units</option>
+            <option value="6-23">6&ndash;23 units</option>
+            <option value="24-47" selected>24&ndash;47 units</option>
+            <option value="48-95">48&ndash;95 units</option>
+            <option value="96+">96+ units</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="quoteRemarks">Opmerkingen</label>
+          <textarea name="Opmerkingen" id="quoteRemarks"></textarea>
+        </div>
+        <button type="submit" class="btn btn-dark">Aanvraag Versturen</button>
+      </form>
+      <div class="confirm-block" id="quoteConfirm">
+        <strong>Bedankt voor je aanvraag!</strong>
+        <p style="margin:8px 0 0;">We nemen binnen 1 werkdag contact op via info@dopenederland.nl.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESELLERS ============ -->
+  <section class="page" id="page-resellers">
+    <div class="page-header"><div class="container">
+      <h1>Resellers</h1>
+      <p>Word officieel DOPE-reseller via Dope Nederland.</p>
+    </div></div>
+    <div class="container content-section">
+      <h2 class="block-title">Voorwaarden</h2>
+      <ul class="plain-list">
+        <li>Minimale bestelhoeveelheid: 24 units per order.</li>
+        <li>Geldige KvK-registratie en actieve retail- of gymonderneming vereist.</li>
+        <li>Prijzen volgens onze gepubliceerde staffels, excl. BTW.</li>
+      </ul>
+      <h2 class="block-title">Marges</h2>
+      <p>Resellers profiteren van gezonde marges tussen onze bulkprijzen en de adviesverkoopprijs, met de grootste marges vanaf 96+ units.</p>
+      <h2 class="block-title">Levertijd</h2>
+      <p>Standaard bulkorders worden binnen 2&ndash;5 werkdagen verzonden. Grotere maatwerkorders krijgen een leverdatum bij de offerte.</p>
+      <h2 class="block-title">Ondersteuning</h2>
+      <ul class="plain-list">
+        <li>Hoogwaardige productfoto&rsquo;s gratis beschikbaar.</li>
+        <li>Kant-en-klare productomschrijvingen en marketingteksten.</li>
+        <li>Vast aanspreekpunt voor herbestellingen en support.</li>
+      </ul>
+      <a href="#request-quote" class="btn btn-dark">Offerte Aanvragen</a>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="page" id="page-contact">
+    <div class="page-header"><div class="container">
+      <h1>Contact</h1>
+      <p>Vragen over je bestelling of onze producten? We helpen je graag.</p>
+    </div></div>
+    <div class="container content-section">
+      <div class="contact-layout">
+        <div>
+          <div class="contact-info-block">
+            <p><strong>Dope Nederland B.V.</strong></p>
+            <p>IJburglaan 837</p>
+            <p>1087 EN Amsterdam</p>
+            <p>Email: info@dopenederland.nl</p>
+          </div>
+        </div>
+        <div>
+          <form class="site-form" id="contactForm">
+            <div class="form-group">
+              <label for="contactName">Naam</label>
+              <input name="Naam" type="text" id="contactName" required />
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">E-mail</label>
+              <input name="E-mail" type="email" id="contactEmail" required />
+            </div>
+            <div class="form-group">
+              <label for="contactSubject">Onderwerp</label>
+              <input name="Onderwerp" type="text" id="contactSubject" required />
+            </div>
+            <div class="form-group">
+              <label for="contactMessage">Bericht</label>
+              <textarea name="Bericht" id="contactMessage" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-dark">Verstuur Bericht</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SHIPPING ============ -->
+  <section class="page" id="page-shipping">
+    <div class="page-header"><div class="container">
+      <h1>Verzending</h1>
+      <p>Alles over hoe en wanneer je bestelling aankomt.</p>
+    </div></div>
+    <div class="container content-section">
+      <table class="info-table">
+        <thead><tr><th>Bestemming</th><th>Kosten</th><th>Levertijd</th></tr></thead>
+        <tbody>
+          <tr><td>Nederland &amp; Belgi&euml;</td><td>Gratis vanaf &euro;50, anders &euro;4,95</td><td>1 werkdag bij bestelling voor 16:00</td></tr>
+          <tr><td>Bulk / Wholesale Orders</td><td>Op offerte</td><td>2&ndash;5 werkdagen</td></tr>
+          <tr><td>Overige EU</td><td>Op aanvraag</td><td>Op aanvraag</td></tr>
+        </tbody>
+      </table>
+      <p>Bestellingen v&oacute;&oacute;r 16:00 op een werkdag worden dezelfde dag verzonden. Bestellingen daarna, in het weekend of op feestdagen worden de volgende werkdag verzonden.</p>
+    </div>
+  </section>
+
+  <!-- ============ RETURNS ============ -->
+  <section class="page" id="page-returns">
+    <div class="page-header"><div class="container">
+      <h1>Retourneren</h1>
+      <p>Ons retourbeleid conform Nederlands/EU-consumentenrecht (herroepingsrecht).</p>
+    </div></div>
+    <div class="container content-section">
+      <ul class="plain-list">
+        <li>Je hebt 14 dagen herroepingsrecht vanaf de dag van ontvangst van je bestelling.</li>
+        <li>Producten moeten ongeopend, ongebruikt en in de originele verzegelde verpakking zijn om in aanmerking te komen voor retour.</li>
+        <li>Retourverzendkosten zijn voor de koper, tenzij het product defect is.</li>
+        <li>Terugbetaling volgt binnen 14 dagen na ontvangst van het retour.</li>
+        <li>Bulk- en wholesale-orders worden per geval behandeld &mdash; neem eerst contact op.</li>
+      </ul>
+      <a href="#contact" class="btn btn-outline">Contact Over Een Retour</a>
+    </div>
+  </section>
+
+  <!-- ============ TRACK ORDER ============ -->
+  <section class="page" id="page-track-order">
+    <div class="page-header"><div class="container">
+      <h1>Bestelling Volgen</h1>
+      <p>Vul je bestelnummer en e-mailadres in om je verzendstatus te bekijken.</p>
+    </div></div>
+    <div class="container content-section">
+      <form class="track-form" id="trackForm">
+        <div class="form-group">
+          <label for="trackOrderNumber">Bestelnummer</label>
+          <input name="Bestelnummer" type="text" id="trackOrderNumber" placeholder="bijv. DOPE-10234" required />
+        </div>
+        <div class="form-group">
+          <label for="trackEmail">E-mail</label>
+          <input name="E-mail" type="email" id="trackEmail" required />
+        </div>
+        <button type="submit" class="btn btn-dark">Volgen</button>
+      </form>
+      <div class="track-status" id="trackStatus">
+        <p style="margin-bottom:4px;"><strong>Status:</strong> Bestelling ontvangen &mdash; wordt klaargemaakt voor verzending.</p>
+        <p style="margin-bottom:0;font-size:13px;color:rgba(26,26,26,0.6);">Dit is een placeholder-status. Voor een live update, mail info@dopenederland.nl.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="page" id="page-faq">
+    <div class="page-header"><div class="container">
+      <h1>FAQ</h1>
+      <p>Antwoorden op de meest gestelde vragen over DOPE en bestellen bij Dope Nederland.</p>
+    </div></div>
+    <div class="container content-section">
+      <div class="accordions" id="faqAccordions" style="padding:0;margin:0;max-width:820px;">
+        <div class="accordion-item">
+          <div class="accordion-head"><h3>Hoeveel cafe&iuml;ne zit er in de DOPE! Pre-Workout Shot?</h3><span class="plus">+</span></div>
+          <div class="accordion-body"><div class="accordion-body-inner">Elke shot van 60 ml bevat ongeveer 200 mg cafe&iuml;ne, vergelijkbaar met 2 kopjes koffie.</div></div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-head"><h3>Is DOPE! EAA Zero veganistisch en glutenvrij?</h3><span class="plus">+</span></div>
+          <div class="accordion-body"><div class="accordion-body-inner">Ja, alle vier de smaken van DOPE! EAA Zero zijn veganistisch, glutenvrij en suikervrij.</div></div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-head"><h3>Kan ik Creatine Monohydrate combineren met de Pre-Workout Shot?</h3><span class="plus">+</span></div>
+          <div class="accordion-body"><div class="accordion-body-inner">Ja, creatine kan probleemloos gecombineerd worden met de Pre-Workout Shot of EAA Zero.</div></div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-head"><h3>Zijn de Metal Shaker, Cup en Waterjug vaatwasserbestendig?</h3><span class="plus">+</span></div>
+          <div class="accordion-body"><div class="accordion-body-inner">Nee, spoel ze met de hand met warm water en mild afwasmiddel om de mat gecoate afwerking te behouden.</div></div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-head"><h3>Wat is de minimale bestelhoeveelheid voor resellers?</h3><span class="plus">+</span></div>
+          <div class="accordion-body"><div class="accordion-body-inner">De minimale wholesale-afname is 24 units. Zie onze Volume Pricing- en Resellers-pagina&rsquo;s voor details.</div></div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-head"><h3>Hoe zijn de staffelprijzen opgebouwd?</h3><span class="plus">+</span></div>
+          <div class="accordion-body"><div class="accordion-body-inner">Prijzen zijn gestaffeld van 1 unit tot 96+ units &mdash; hoe meer je bestelt, hoe lager de prijs per unit. Zie de Volume Pricing-pagina voor de volledige tabel.</div></div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-head"><h3>Wat zijn jullie verzendtijden?</h3><span class="plus">+</span></div>
+          <div class="accordion-body"><div class="accordion-body-inner">Bestellingen v&oacute;&oacute;r 16:00 op een werkdag worden dezelfde dag verzonden. Bulkorders duren doorgaans 2&ndash;5 werkdagen.</div></div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-head"><h3>Kan ik een geopend product retourneren?</h3><span class="plus">+</span></div>
+          <div class="accordion-body"><div class="accordion-body-inner">Nee, producten moeten ongeopend en verzegeld in de originele verpakking zijn om in aanmerking te komen voor retour binnen de 14 dagen herroepingsrecht.</div></div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-head"><h3>Bij wie kan ik terecht met vragen over bulkprijzen?</h3><span class="plus">+</span></div>
+          <div class="accordion-body"><div class="accordion-body-inner">Neem contact op via onze Offerte Aanvragen-pagina of mail info@dopenederland.nl &mdash; we reageren binnen 1 werkdag.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer>
+      <div class="container">
+        <div class="footer-logo">
+          <span class="dope-logotype">DOPE<span class="dot">!</span></span>
+        </div>
+        <div class="footer-grid">
+          <div>
+            <h5>Supplements</h5>
+            <ul><li><a href="#product?id=pre-workout-shot">Pre-Workout Shot</a></li><li><a href="#product?id=eaa-zero">EAA Zero</a></li><li><a href="#product?id=creatine-monohydrate">Creatine Monohydrate</a></li></ul>
+          </div>
+          <div>
+            <h5>Gear</h5>
+            <ul><li><a href="#product?id=metal-shaker">Metal Shaker</a></li><li><a href="#product?id=metal-cup">Metal Cup</a></li><li><a href="#product?id=metal-waterjug">Metal Waterjug</a></li></ul>
+          </div>
+          <div>
+            <h5>Product Info</h5>
+            <ul><li><a href="#ingredients">Ingredi&euml;nten</a></li><li><a href="#nutrition">Voedingswaarden</a></li><li><a href="#how-to-use">Hoe Te Gebruiken</a></li><li><a href="#warnings">Waarschuwingen</a></li></ul>
+          </div>
+          <div>
+            <h5>Bulk &amp; Wholesale</h5>
+            <ul><li><a href="#volume-pricing">Volume Pricing</a></li><li><a href="#request-quote">Offerte Aanvragen</a></li><li><a href="#resellers">Resellers</a></li></ul>
+          </div>
+          <div>
+            <h5>Support</h5>
+            <ul><li><a href="#contact">Contact</a></li><li><a href="#shipping">Verzending</a></li><li><a href="#returns">Retourneren</a></li><li><a href="#track-order">Bestelling Volgen</a></li><li><a href="#faq">FAQ</a></li></ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div>&copy; 2026 Dope Nederland &middot; Officieel resell-platform</div>
+        </div>
+      </div>
+    </footer>
+
+
+<!-- ============ SEARCH / CART ============ -->
+<div class="search-overlay" id="searchOverlay"></div>
+<div class="search-panel" id="searchPanel">
+  <div class="search-inner">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input name="Zoek producten, smaken, bulk pricing..." type="text" id="searchInput" placeholder="Zoek producten, smaken, bulk pricing..." autocomplete="off">
+      <button class="search-close" id="searchClose">Close</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h3>Winkelmand (<span id="cartCount">0</span>)</h3>
+    <button class="cart-close" id="cartClose">&times;</button>
+  </div>
+  <div class="cart-shipping">GRATIS VERZENDING VANAF &euro;50</div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-subtotal"><span>Subtotaal</span><span id="cartSubtotal">&euro;0,00</span></div>
+    <button class="btn btn-dark" id="checkoutBtn">Afrekenen</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var PRODUCTS = [
+    {
+      id: "pre-workout-shot",
+      category: "Pre-Workout",
+      name: "DOPE! Pre-Workout Shot",
+      price: 23.99,
+      unit: "12 x 60 ml",
+      badges: ["Ready-To-Drink", "±200mg Cafeïne"],
+      flavorLabel: "Smaak",
+      flavors: [
+        { key: "lemon-rush", label: "Lemon Rush", img: "./assets/img/preworkout-shot-hero.png" },
+        { key: "strawberry-vice", label: "Strawberry Vice", img: "./assets/img/preworkout-shot-hero.png" }
+      ],
+      description: "De DOPE! Pre-Workout Shot levert directe energie en focus in een handzaam shotje van 60 ml — geen shaker, geen gedoe, gewoon openen en gaan.",
+      overview: "Voor wie geen tijd verspilt: de DOPE! Pre-Workout Shot is een geconcentreerde, ready-to-drink energieboost met cafeïne, bèta-alanine en L-citrulline. Ideaal voor onderweg, in de auto naar de gym of tussen twee sessies door. Verkrijgbaar per doos van 12 shots in Lemon Rush en Strawberry Vice.",
+      features: [
+        { title: "Direct Effect", text: "Vloeibare formule voor snelle opname — voel het al na 10-15 minuten." },
+        { title: "Geen Shaker Nodig", text: "Open, drink, train. Perfect voor onderweg of in de gymtas." },
+        { title: "Bèta-Alanine Boost", text: "Ondersteunt spieruithoudingsvermogen tijdens intensieve sets." },
+        { title: "Zero Sugar", text: "Volledig suikervrije formule met een scherpe smaak." }
+      ],
+      accordionLabels: ["Ingrediënten", "Voedingswaarden", "Gebruik & Waarschuwing"],
+      ingredientsHtml: "Cafeïne Anhydrous, Bèta-Alanine, L-Citrulline, Taurine, zuurteregelaar (citroenzuur), natuurlijke en kunstmatige smaakstoffen, zoetstof (sucralose), kleurstoffen.",
+      nutritionHtml: "<table class=\"info-table\"><tbody><tr><td><strong>Portiegrootte</strong></td><td>1 shot (60 ml)</td></tr><tr><td><strong>Porties per doos</strong></td><td>12</td></tr><tr><td><strong>Cafeïne</strong></td><td>±200 mg</td></tr><tr><td><strong>Suikers</strong></td><td>0 g</td></tr></tbody></table>",
+      warningsHtml: "Drink 1 shot 15-20 minuten voor de training. Niet meer dan 1 shot per 24 uur. Niet combineren met andere cafeïnehoudende producten. Niet geschikt voor personen onder de 18 jaar, zwangere of zogende vrouwen. Bevat cafeïne."
+    },
+    {
+      id: "eaa-zero",
+      category: "Aminozuren",
+      name: "DOPE! EAA Zero",
+      price: 17.99,
+      unit: "300 gram · 30 porties",
+      badges: ["Vegan", "Gluten-Free", "Sugar-Free"],
+      flavorLabel: "Smaak",
+      flavors: [
+        { key: "sour-cherry", label: "Sour Cherry", img: "./assets/img/eaa-zero-hero.png" },
+        { key: "strawberry-raspberry", label: "Strawberry & Raspberry", img: "./assets/img/eaa-zero-hero.png" },
+        { key: "waldmeister", label: "Waldmeister", img: "./assets/img/eaa-zero-hero.png" },
+        { key: "watermelon", label: "Watermelon", img: "./assets/img/eaa-zero-hero.png" }
+      ],
+      description: "DOPE! EAA Zero bevat alle essentiële aminozuren, inclusief BCAA's, en is verrijkt met vitamine B6 — perfect om je aminozuren aan te vullen tijdens of na de training.",
+      overview: "EAA Zero is ontwikkeld voor wie tijdens de training wil blijven bijtanken zonder suiker of onnodige toevoegingen. Los 10 g op in 500 ml koud water voor een verfrissende, suikervrije boost aan essentiële aminozuren. Verkrijgbaar in 4 smaken: Sour Cherry, Strawberry & Raspberry, Waldmeister en Watermelon.",
+      features: [
+        { title: "Alle Essentiële Aminozuren", text: "Inclusief de volledige BCAA-groep: leucine, isoleucine en valine." },
+        { title: "Verrijkt Met B6", text: "Ondersteunt een normaal energie- en eiwitmetabolisme." },
+        { title: "100% Suikervrij", text: "Gezoet met sucralose, zonder toegevoegde suikers." },
+        { title: "Vegan & Glutenvrij", text: "Geschikt voor vrijwel elk voedingspatroon." }
+      ],
+      accordionLabels: ["Ingrediënten", "Voedingswaarden", "Gebruik & Waarschuwing"],
+      ingredientsHtml: "Essentieel aminozuurmengsel (L-leucine, L-lysine HCL, L-valine, L-isoleucine, L-threonine, L-methionine, L-fenylalanine, L-tryptofaan), zuurteregelaar (citroenzuur), inuline, smaakstoffen, kleurstoffen (rode biet, bètacaroteen, indigotine), pyridoxine HCL (vitamine B6), zoetstof (sucralose), emulgator (zonnebloemlecithine).",
+      nutritionHtml: "<table class=\"info-table\"><thead><tr><th>Per 10 g portie</th><th>Waarde</th></tr></thead><tbody><tr><td>Energie</td><td>±35-36 kcal</td></tr><tr><td>Eiwitten</td><td>7,44 g</td></tr><tr><td>Koolhydraten</td><td>±0,13-0,14 g</td></tr><tr><td>Suikers</td><td>0 g</td></tr><tr><td>Vitamine B6</td><td>0,01 g (714% RI)</td></tr><tr><td>L-Leucine (BCAA)</td><td>2,25 g</td></tr><tr><td>L-Isoleucine (BCAA)</td><td>1,13 g</td></tr><tr><td>L-Valine (BCAA)</td><td>1,13 g</td></tr></tbody></table>",
+      warningsHtml: "Los dagelijks 10 g (1 maatschep) op in 500 ml koud water. Overschrijd de aanbevolen dagelijkse hoeveelheid niet. Buiten bereik van kinderen bewaren. Geen vervanging voor een gevarieerde voeding."
+    },
+    {
+      id: "creatine-monohydrate",
+      category: "Creatine",
+      name: "DOPE! Creatine Monohydrate",
+      price: 19.99,
+      unit: "500 gram · 142 porties",
+      badges: ["GGO-Vrij", "Zware Metalen Vrij"],
+      flavorLabel: "Variant",
+      flavors: [
+        { key: "neutral", label: "Neutraal (ongearomatiseerd)", img: "./assets/img/creatine-hero.png" }
+      ],
+      description: "DOPE! Creatine Monohydrate levert 5 g creatinemonohydraat per portie, voor sporters die hun fysieke prestaties bij korte, intensieve inspanningen willen ondersteunen.",
+      overview: "Puur, ongearomatiseerd creatinemonohydraat zonder poespas. Elke portie van 5 g is gecertificeerd, GGO-vrij en getest op zware metalen. Meng het met water, sap of je pre-workout shake — het gunstige effect wordt al bereikt bij 3 g per dag.",
+      features: [
+        { title: "5g Per Portie", text: "De klinisch onderzochte standaarddosis creatinemonohydraat." },
+        { title: "Gecertificeerde Grondstof", text: "GGO-vrij en getest op zware metalen voor maximale zuiverheid." },
+        { title: "Smaakneutraal", text: "Los eenvoudig op in water, sap of je shake — geen bijsmaak." },
+        { title: "142 Porties", text: "Ga maandenlang mee bij dagelijks gebruik." }
+      ],
+      accordionLabels: ["Ingrediënten", "Voedingswaarden", "Gebruik & Waarschuwing"],
+      ingredientsHtml: "Creatinemonohydraat (100%). Geen vulmiddelen, geen smaakstoffen, geen kleurstoffen.",
+      nutritionHtml: "<table class=\"info-table\"><tbody><tr><td><strong>Portiegrootte</strong></td><td>5 g (±1 theelepel)</td></tr><tr><td><strong>Creatinemonohydraat</strong></td><td>5 g</td></tr><tr><td><strong>Aanbevolen dagelijkse inname</strong></td><td>3-5 g</td></tr></tbody></table>",
+      warningsHtml: "Raadpleeg een arts voordat je dit product gebruikt als je jonger bent dan 18 jaar, zwanger bent, borstvoeding geeft of een medische aandoening hebt. Overschrijd de aanbevolen dosering niet. Koel, droog bewaren, buiten bereik van kinderen."
+    },
+    {
+      id: "metal-shaker",
+      category: "Gear",
+      name: "DOPE! Metal Shaker",
+      price: 24.99,
+      unit: "700 ml",
+      badges: ["Roestvrij Staal", "Lekvrij"],
+      flavorLabel: "Kleur",
+      flavors: [
+        { key: "zwart", label: "Zwart", img: "./assets/img/metal-shaker-hero.png" },
+        { key: "mint-rosa", label: "Mint-Rosa", img: "./assets/img/metal-shaker-hero.png" },
+        { key: "sunset", label: "Sunset Edition", img: "./assets/img/metal-shaker-hero.png" }
+      ],
+      description: "De DOPE! Metal Shaker is gemaakt van roestvrij staal met een inhoud van 700 ml — gebouwd om elke training en elke tas te overleven.",
+      overview: "Zeg vaarwel tegen klonterige shakes en lekkende doppen. De Metal Shaker combineert een strak, mat gecoat design met een lekvrije sluiting en een inhoud van 700 ml, perfect voor je pre-workout, eiwitshake of EAA Zero. Verkrijgbaar in Zwart, Mint-Rosa en de gelimiteerde Sunset Edition.",
+      features: [
+        { title: "700 ml Inhoud", text: "Genoeg ruimte voor een volledige shake of dubbele portie EAA Zero." },
+        { title: "Roestvrij Staal", text: "Duurzaam en resistent tegen deuken en geuren." },
+        { title: "Lekvrije Dop", text: "Veilig in elke gymtas dankzij de secure-lock sluiting." },
+        { title: "Streetwear Design", text: "Mat gecoate afwerking in de DOPE-kleurenpalet." }
+      ],
+      accordionLabels: ["Materialen", "Specificaties", "Onderhoud"],
+      ingredientsHtml: "Roestvrij staal (BPA-vrij), mat gecoate buitenlaag, siliconen afdichtring, kunststof schroefdop met secure-lock mechanisme.",
+      nutritionHtml: "<table class=\"info-table\"><tbody><tr><td><strong>Inhoud</strong></td><td>700 ml</td></tr><tr><td><strong>Materiaal</strong></td><td>Roestvrij staal + mat coating</td></tr><tr><td><strong>Gewicht</strong></td><td>±280 g</td></tr><tr><td><strong>Kleuren</strong></td><td>Zwart, Mint-Rosa, Sunset Edition</td></tr></tbody></table>",
+      warningsHtml: "Niet geschikt voor de vaatwasser — met de hand afwassen om de coating te behouden. Niet gebruiken in de magnetron. Niet geschikt voor koolzuurhoudende dranken bij volledig gesloten dop."
+    },
+    {
+      id: "metal-cup",
+      category: "Gear",
+      name: "DOPE! Metal Cup — Sunset Edition",
+      price: 24.99,
+      unit: "900 ml",
+      badges: ["Roestvrij Staal", "Sunset Edition"],
+      flavorLabel: "Editie",
+      flavors: [
+        { key: "sunset", label: "Sunset Edition", img: "./assets/img/metal-cup-hero.png" }
+      ],
+      description: "De DOPE! Metal Cup in de Sunset Edition is een stijlvolle metalen beker met een inhoud van 900 ml — een must-have voor bij je pre- of post-workout drankje.",
+      overview: "Deze gelimiteerde Sunset Edition Metal Cup combineert een fris kleurverloop met een stevige roestvrijstalen constructie. Met 900 ml inhoud is hij groot genoeg voor je grootste EAA Zero-mix of gewoon een verfrissend glas water op je bureau.",
+      features: [
+        { title: "900 ml Inhoud", text: "Extra grote capaciteit voor je grootste shakes of waterinname." },
+        { title: "Sunset Kleurverloop", text: "Gelimiteerde afwerking in de DOPE Sunset-kleuren." },
+        { title: "Stevige Constructie", text: "Roestvrij staal dat bestand is tegen dagelijks gebruik." },
+        { title: "Statement Piece", text: "Even functioneel op kantoor als in de gym." }
+      ],
+      accordionLabels: ["Materialen", "Specificaties", "Onderhoud"],
+      ingredientsHtml: "Roestvrij staal met gelimiteerde Sunset-kleurcoating.",
+      nutritionHtml: "<table class=\"info-table\"><tbody><tr><td><strong>Inhoud</strong></td><td>900 ml</td></tr><tr><td><strong>Materiaal</strong></td><td>Roestvrij staal</td></tr><tr><td><strong>Editie</strong></td><td>Sunset Edition (gelimiteerd)</td></tr></tbody></table>",
+      warningsHtml: "Niet geschikt voor de vaatwasser of magnetron. Met de hand afwassen om de kleurcoating te behouden."
+    },
+    {
+      id: "metal-waterjug",
+      category: "Gear",
+      name: "DOPE! Metal Waterjug",
+      price: 19.99,
+      unit: "2200 ml",
+      badges: ["Roestvrij Staal", "XL Capaciteit"],
+      flavorLabel: "Kleur",
+      flavors: [
+        { key: "zwart", label: "Zwart", img: "./assets/img/waterjug-hero.png" }
+      ],
+      description: "De DOPE! Metal Waterjug heeft een inhoud van 2200 ml — jouw dagelijkse hydratatie-doel in één fles, gebouwd in stoere mat-zwarte afwerking.",
+      overview: "Hydrateren is net zo belangrijk als trainen. De Metal Waterjug van 2200 ml helpt je moeiteloos je dagelijkse waterinname te halen, met een robuuste roestvrijstalen constructie en een mat-zwarte streetwear-afwerking die past bij de rest van de DOPE-range.",
+      features: [
+        { title: "2200 ml Capaciteit", text: "Dek je dagelijkse hydratatiebehoefte met minder vulbeurten." },
+        { title: "Mat-Zwarte Afwerking", text: "Strak, stoer design dat past bij elke gymtas." },
+        { title: "Robuuste Constructie", text: "Roestvrij staal, bestand tegen dagelijks gebruik en transport." },
+        { title: "Breed Vulgat", text: "Makkelijk vullen met water of ijsblokjes." }
+      ],
+      accordionLabels: ["Materialen", "Specificaties", "Onderhoud"],
+      ingredientsHtml: "Roestvrij staal met mat-zwarte coating, lekvrije kunststof dop.",
+      nutritionHtml: "<table class=\"info-table\"><tbody><tr><td><strong>Inhoud</strong></td><td>2200 ml</td></tr><tr><td><strong>Materiaal</strong></td><td>Roestvrij staal + mat coating</td></tr><tr><td><strong>Kleur</strong></td><td>Zwart</td></tr></tbody></table>",
+      warningsHtml: "Niet geschikt voor de vaatwasser of magnetron. Met de hand afwassen. Niet geschikt voor koolzuurhoudende dranken."
+    }
+  ];
+
+  var CATEGORY_TILES = [
+    { label: "Pre-Workout", img: "./assets/img/preworkout-shot-hero.png", target: "#product?id=pre-workout-shot" },
+    { label: "EAA Zero", img: "./assets/img/eaa-zero-hero.png", target: "#product?id=eaa-zero" },
+    { label: "Creatine", img: "./assets/img/creatine-hero.png", target: "#product?id=creatine-monohydrate" },
+    { label: "Metal Shaker", img: "./assets/img/metal-shaker-hero.png", target: "#product?id=metal-shaker" },
+    { label: "Metal Cup", img: "./assets/img/metal-cup-hero.png", target: "#product?id=metal-cup" },
+    { label: "Metal Waterjug", img: "./assets/img/waterjug-hero.png", target: "#product?id=metal-waterjug" }
+  ];
+
+  var VOLUME_TIERS = [
+    { range: "1 &ndash; 5 units", pct: 0 },
+    { range: "6 &ndash; 23 units", pct: 8 },
+    { range: "24 &ndash; 47 units", pct: 15 },
+    { range: "48 &ndash; 95 units", pct: 23 },
+    { range: "96+ units", pct: 30 }
+  ];
+  var EAA_RRP = 17.99;
+
+  var state = {
+    currentProductId: PRODUCTS[0].id,
+    selectedFlavorIndex: 0,
+    quantity: 1,
+    cart: []
+  };
+
+  function fmtPrice(n){
+    return "\u20ac " + n.toFixed(2).replace(".", ",");
+  }
+  function getProduct(id){
+    for(var i=0;i<PRODUCTS.length;i++){ if(PRODUCTS[i].id === id) return PRODUCTS[i]; }
+    return PRODUCTS[0];
+  }
+
+  /* ---------- ROUTER ---------- */
+  var PAGE_MAP = {
+    "#home": "page-home",
+    "#ingredients": "page-ingredients",
+    "#nutrition": "page-nutrition",
+    "#how-to-use": "page-how-to-use",
+    "#warnings": "page-warnings",
+    "#volume-pricing": "page-volume-pricing",
+    "#request-quote": "page-request-quote",
+    "#resellers": "page-resellers",
+    "#contact": "page-contact",
+    "#shipping": "page-shipping",
+    "#returns": "page-returns",
+    "#track-order": "page-track-order",
+    "#faq": "page-faq"
+  };
+  function parseHash(){
+    var hash = window.location.hash || "#home";
+    var parts = hash.split("?");
+    var base = parts[0];
+    var query = {};
+    if(parts[1]){
+      parts[1].split("&").forEach(function(pair){
+        var kv = pair.split("=");
+        query[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1] || "");
+      });
+    }
+    return { base: base, query: query };
+  }
+  function router(){
+    var parsed = parseHash();
+    var pages = document.querySelectorAll(".page");
+    pages.forEach(function(p){ p.classList.remove("active"); });
+    var pageId;
+    if(parsed.base === "#product"){
+      pageId = "page-product";
+      if(parsed.query.id){ state.currentProductId = parsed.query.id; state.selectedFlavorIndex = 0; state.quantity = 1; }
+      renderProductPage();
+    } else {
+      pageId = PAGE_MAP[parsed.base] || "page-home";
+    }
+    var target = document.getElementById(pageId);
+    if(target){ target.classList.add("active"); }
+    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+    closeMobileMenu();
+  }
+  window.addEventListener("hashchange", router);
+
+  /* ---------- NAV SCROLL ---------- */
+  var navbar = document.getElementById("navbar");
+  window.addEventListener("scroll", function(){
+    if(window.scrollY > 10){ navbar.classList.add("scrolled"); }
+    else { navbar.classList.remove("scrolled"); }
+  });
+
+  /* ---------- MOBILE MENU ---------- */
+  var mobileMenu = document.getElementById("mobileMenu");
+  var hamburgerBtn = document.getElementById("hamburgerBtn");
+  hamburgerBtn.addEventListener("click", function(){
+    mobileMenu.classList.toggle("open");
+  });
+  function closeMobileMenu(){ mobileMenu.classList.remove("open"); }
+
+  /* ---------- CATEGORY TILES ---------- */
+  var catGrid = document.getElementById("catGrid");
+  CATEGORY_TILES.forEach(function(tile){
+    var el = document.createElement("div");
+    el.className = "cat-tile";
+    el.innerHTML = '<img src="' + tile.img + '" alt="' + tile.label + '" /><div class="cat-tile-label">' + tile.label + '</div>';
+    el.addEventListener("click", function(){ window.location.hash = tile.target; });
+    catGrid.appendChild(el);
+  });
+
+  /* ---------- PRODUCT GRID (homepage) ---------- */
+  var productScroll = document.getElementById("productScroll");
+  PRODUCTS.forEach(function(p){
+    var card = document.createElement("div");
+    card.className = "product-card";
+    card.innerHTML =
+      '<div class="cat-tag">' + p.category + '</div>' +
+      '<img src="' + p.flavors[0].img + '" alt="' + p.name + '" />' +
+      '<h4>' + p.name + '</h4>' +
+      '<div class="unit">' + p.unit + '</div>' +
+      '<div class="price price-new">' + fmtPrice(p.price) + '</div>' +
+      '<button class="btn btn-dark add-grid-btn" data-id="' + p.id + '">Toevoegen</button>';
+    card.addEventListener("click", function(e){
+      if(e.target.classList.contains("add-grid-btn")) return;
+      window.location.hash = "#product?id=" + p.id;
+    });
+    productScroll.appendChild(card);
+  });
+  productScroll.addEventListener("click", function(e){
+    if(e.target.classList.contains("add-grid-btn")){
+      var id = e.target.getAttribute("data-id");
+      var p = getProduct(id);
+      var flavor = p.flavors[0];
+      addToCart({ productId: p.id, name: p.name, flavor: flavor.label, price: p.price, qty: 1, img: flavor.img });
+      showToast(p.name + " toegevoegd aan winkelmand");
+    }
+  });
+
+  /* ---------- NEWSLETTER ---------- */
+
+  /* ---------- MAIL DELIVERY ---------- */
+  var MAIL_TO = "info@thehealthhouse.nl";
+  var SITE_NAME = "Dope Nederland";
+  function sendMail(form, subject){
+    try{
+      var fd = new FormData(form);
+      var payload = {};
+      fd.forEach(function(v,k){ if(payload[k]){ payload[k] += ", " + v; } else { payload[k] = v; } });
+      payload._replyto = (function(){var e=form.querySelector('input[type="email"]');return e?e.value:"";})();
+      payload._subject = "[" + SITE_NAME + "] " + subject;
+      payload._template = "table";
+      payload._captcha = "false";
+      payload["Website"] = SITE_NAME;
+      payload["Pagina"] = location.hash || "#home";
+      fetch("https://formsubmit.co/ajax/" + MAIL_TO, {
+        method: "POST",
+        headers: {"Content-Type":"application/json","Accept":"application/json"},
+        body: JSON.stringify(payload)
+      }).catch(function(){});
+    }catch(err){}
+  }
+
+  var newsletterForm = document.getElementById("newsletterForm");
+  var newsletterNote = document.getElementById("newsletterNote");
+  newsletterForm.addEventListener("submit", function(e){
+    e.preventDefault();
+      sendMail(newsletterForm, "Nieuwe nieuwsbriefinschrijving");
+    newsletterNote.classList.add("show");
+    newsletterForm.reset();
+  });
+
+  /* ---------- PRODUCT PAGE RENDER ---------- */
+  var pdMainImage = document.getElementById("pdMainImage");
+  var pdThumbs = document.getElementById("pdThumbs");
+  var flavorPills = document.getElementById("flavorPills");
+  var featuresGrid = document.getElementById("featuresGrid");
+  var qtyVal = document.getElementById("qtyVal");
+  var pdBreadcrumb = document.getElementById("pdBreadcrumb");
+  var pdName = document.getElementById("pdName");
+  var pdPrice = document.getElementById("pdPrice");
+  var pdUnit = document.getElementById("pdUnit");
+  var pdDesc = document.getElementById("pdDesc");
+  var pdOverview = document.getElementById("pdOverview");
+  var pdBadges = document.getElementById("pdBadges");
+  var pdFlavorBlock = document.getElementById("pdFlavorBlock");
+  var pdFlavorLabel = document.getElementById("pdFlavorLabel");
+
+  function renderProductPage(){
+    var product = getProduct(state.currentProductId);
+    var flavor = product.flavors[state.selectedFlavorIndex] || product.flavors[0];
+
+    pdBreadcrumb.textContent = product.name;
+    pdName.textContent = product.name;
+    pdPrice.textContent = fmtPrice(product.price);
+    pdUnit.textContent = product.unit;
+    pdDesc.textContent = product.description;
+    pdOverview.textContent = product.overview;
+    pdMainImage.src = flavor.img;
+    pdMainImage.alt = product.name + " - " + flavor.label;
+
+    pdBadges.innerHTML = "";
+    product.badges.forEach(function(b){
+      var span = document.createElement("span");
+      span.className = "servings-badge";
+      span.textContent = b;
+      pdBadges.appendChild(span);
+    });
+
+    if(product.flavors.length > 1){
+      pdFlavorBlock.style.display = "";
+      pdFlavorLabel.textContent = product.flavorLabel || "Variant";
+    } else {
+      pdFlavorBlock.style.display = "none";
+    }
+
+    var thumbList = product.flavors.map(function(f, i){
+      return { img: f.img, label: f.label, idx: i };
+    });
+    pdThumbs.innerHTML = "";
+    thumbList.forEach(function(t){
+      var thumb = document.createElement("div");
+      thumb.className = "pd-thumb" + (t.idx === state.selectedFlavorIndex ? " active" : "");
+      thumb.innerHTML = '<img src="' + t.img + '" alt="' + t.label + '" />';
+      thumb.addEventListener("click", function(){
+        state.selectedFlavorIndex = t.idx;
+        renderProductPage();
+      });
+      pdThumbs.appendChild(thumb);
+    });
+
+    flavorPills.innerHTML = "";
+    product.flavors.forEach(function(f, i){
+      var pill = document.createElement("button");
+      pill.className = "flavor-pill" + (i === state.selectedFlavorIndex ? " selected" : "");
+      pill.textContent = f.label;
+      pill.addEventListener("click", function(){
+        state.selectedFlavorIndex = i;
+        renderProductPage();
+      });
+      flavorPills.appendChild(pill);
+    });
+
+    qtyVal.textContent = state.quantity;
+
+    featuresGrid.innerHTML = "";
+    product.features.forEach(function(f, i){
+      var item = document.createElement("div");
+      item.className = "feature-item";
+      item.innerHTML =
+        '<div class="fnum">0' + (i+1) + '</div>' +
+        '<h4>' + f.title + '</h4>' +
+        '<p>' + f.text + '</p>';
+      featuresGrid.appendChild(item);
+    });
+
+    document.getElementById("accTitle1").textContent = product.accordionLabels[0];
+    document.getElementById("accTitle2").textContent = product.accordionLabels[1];
+    document.getElementById("accTitle3").textContent = product.accordionLabels[2];
+    document.getElementById("accBody1").innerHTML = product.ingredientsHtml;
+    document.getElementById("accBody2").innerHTML = product.nutritionHtml;
+    document.getElementById("accBody3").innerHTML = product.warningsHtml;
+  }
+
+  document.getElementById("qtyMinus").addEventListener("click", function(){
+    if(state.quantity > 1){ state.quantity--; qtyVal.textContent = state.quantity; }
+  });
+  document.getElementById("qtyPlus").addEventListener("click", function(){
+    state.quantity++; qtyVal.textContent = state.quantity;
+  });
+
+  var addToCartBtn = document.getElementById("addToCartBtn");
+  addToCartBtn.addEventListener("click", function(){
+    var product = getProduct(state.currentProductId);
+    var flavor = product.flavors[state.selectedFlavorIndex] || product.flavors[0];
+    addToCart({
+      productId: product.id,
+      name: product.name,
+      flavor: flavor.label,
+      price: product.price,
+      qty: state.quantity,
+      img: flavor.img
+    });
+    addToCartBtn.classList.add("added");
+    var originalHtml = addToCartBtn.innerHTML;
+    addToCartBtn.innerHTML = "Toegevoegd!";
+    setTimeout(function(){
+      addToCartBtn.classList.remove("added");
+      addToCartBtn.innerHTML = originalHtml;
+    }, 1200);
+    showToast(product.name + " (" + flavor.label + ") toegevoegd");
+    openCart();
+  });
+
+  /* ---------- ACCORDIONS ---------- */
+  document.addEventListener("click", function(e){
+    var head = e.target.closest ? e.target.closest(".accordion-head") : null;
+    if(!head) return;
+    var item = head.closest(".accordion-item");
+    var group = item.parentElement;
+    var wasOpen = item.classList.contains("open");
+    group.querySelectorAll(".accordion-item").forEach(function(i){ i.classList.remove("open"); });
+    if(!wasOpen){ item.classList.add("open"); }
+  });
+
+  /* ---------- CART ---------- */
+  var cartOverlay = document.getElementById("cartOverlay");
+  var cartPanel = document.getElementById("cartPanel");
+  var cartToggle = document.getElementById("cartToggle");
+  var cartClose = document.getElementById("cartClose");
+  var cartItemsEl = document.getElementById("cartItems");
+  var cartBadge = document.getElementById("cartBadge");
+  var cartCount = document.getElementById("cartCount");
+  var cartSubtotal = document.getElementById("cartSubtotal");
+  var checkoutBtn = document.getElementById("checkoutBtn");
+
+  function addToCart(item){
+    var existing = state.cart.find(function(c){ return c.name === item.name && c.flavor === item.flavor; });
+    if(existing){
+      existing.qty += item.qty;
+    } else {
+      state.cart.push(item);
+    }
+    renderCart();
+  }
+  function removeFromCart(index){
+    state.cart.splice(index, 1);
+    renderCart();
+  }
+  function updateCartQty(index, delta){
+    var item = state.cart[index];
+    item.qty += delta;
+    if(item.qty <= 0){ removeFromCart(index); return; }
+    renderCart();
+  }
+  function renderCart(){
+    var totalCount = state.cart.reduce(function(sum, c){ return sum + c.qty; }, 0);
+    cartBadge.textContent = totalCount;
+    cartBadge.style.display = totalCount > 0 ? "flex" : "none";
+    cartCount.textContent = totalCount;
+
+    var subtotal = state.cart.reduce(function(sum, c){ return sum + c.qty * c.price; }, 0);
+    cartSubtotal.textContent = fmtPrice(subtotal);
+
+    cartItemsEl.innerHTML = "";
+    if(state.cart.length === 0){
+      cartItemsEl.innerHTML = '<div class="cart-empty">Je winkelmand is leeg.<br/>Begin met shoppen bij DOPE.</div>';
+      return;
+    }
+    state.cart.forEach(function(item, idx){
+      var el = document.createElement("div");
+      el.className = "cart-item";
+      el.innerHTML =
+        '<img src="' + item.img + '" alt="' + item.name + '" />' +
+        '<div class="cart-item-info">' +
+          '<h4>' + item.name + '</h4>' +
+          '<div class="flavor">' + item.flavor + '</div>' +
+          '<div class="cart-item-row">' +
+            '<div class="cart-qty">' +
+              '<button class="cart-minus" data-idx="' + idx + '">&minus;</button>' +
+              '<span class="val">' + item.qty + '</span>' +
+              '<button class="cart-plus" data-idx="' + idx + '">+</button>' +
+            '</div>' +
+            '<div class="cart-item-price">' + fmtPrice(item.qty * item.price) + '</div>' +
+          '</div>' +
+          '<button class="cart-remove" data-idx="' + idx + '">Verwijderen</button>' +
+        '</div>';
+      cartItemsEl.appendChild(el);
+    });
+  }
+  cartItemsEl.addEventListener("click", function(e){
+    var idx = e.target.getAttribute("data-idx");
+    if(idx === null) return;
+    idx = parseInt(idx, 10);
+    if(e.target.classList.contains("cart-minus")){ updateCartQty(idx, -1); }
+    else if(e.target.classList.contains("cart-plus")){ updateCartQty(idx, 1); }
+    else if(e.target.classList.contains("cart-remove")){ removeFromCart(idx); }
+  });
+  function openCart(){
+    cartOverlay.classList.add("open");
+    cartPanel.classList.add("open");
+  }
+  function closeCart(){
+    cartOverlay.classList.remove("open");
+    cartPanel.classList.remove("open");
+  }
+  cartToggle.addEventListener("click", openCart);
+  cartClose.addEventListener("click", closeCart);
+  cartOverlay.addEventListener("click", closeCart);
+  checkoutBtn.addEventListener("click", function(){
+    if(state.cart.length === 0){
+      showToast("Je winkelmand is leeg");
+      return;
+    }
+    showToast("Doorverwezen naar checkout...");
+  });
+
+  /* ---------- TOAST ---------- */
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2200);
+  }
+
+  /* ---------- SEARCH ---------- */
+  var SEARCH_INDEX = [];
+  PRODUCTS.forEach(function(p){
+    p.flavors.forEach(function(f, idx){
+      SEARCH_INDEX.push({
+        t: p.name + (p.flavors.length > 1 ? " - " + f.label : ""),
+        s: p.category,
+        h: "#product?id=" + p.id,
+        f: idx,
+        img: f.img,
+        k: (p.name + " " + p.category + " " + f.label + " " + p.unit).toLowerCase()
+      });
+    });
+  });
+  [
+    {t:"Volume Pricing", s:"Bulk & Wholesale", h:"#volume-pricing", k:"bulk wholesale volume pricing discount staffel tiers quantity b2b"},
+    {t:"Offerte Aanvragen", s:"Bulk & Wholesale", h:"#request-quote", k:"quote offerte request bulk order enquiry b2b kvk"},
+    {t:"Resellers", s:"Bulk & Wholesale", h:"#resellers", k:"reseller distributor dealer partner margin wederverkoper"},
+    {t:"Ingredienten", s:"Product", h:"#ingredients", k:"ingredienten ingredients eaa creatine caffeine cafeine bcaa"},
+    {t:"Voedingswaarden", s:"Product", h:"#nutrition", k:"nutrition facts voedingswaarden supplement label calories vitamins vegan gluten sugar free"},
+    {t:"Hoe Te Gebruiken", s:"Product", h:"#how-to-use", k:"how to use dosage scoop timing directions gebruik"},
+    {t:"Waarschuwingen", s:"Product", h:"#warnings", k:"warnings warnschuwingen safety caffeine pregnancy age 18 caution"},
+    {t:"FAQ", s:"Support", h:"#faq", k:"faq questions answers help vragen"},
+    {t:"Contact", s:"Support", h:"#contact", k:"contact email phone address amsterdam support dope nederland"},
+    {t:"Verzending", s:"Support", h:"#shipping", k:"shipping delivery verzending free postage nl be eu"},
+    {t:"Retourneren", s:"Support", h:"#returns", k:"returns refund retour herroeping 14 days"},
+    {t:"Bestelling Volgen", s:"Support", h:"#track-order", k:"track order tracking status shipment volgen"}
+  ].forEach(function(x){ SEARCH_INDEX.push(x); });
+
+  var searchPanel=document.getElementById("searchPanel");
+  var searchOverlay=document.getElementById("searchOverlay");
+  var searchInput=document.getElementById("searchInput");
+  var searchResults=document.getElementById("searchResults");
+  var searchSel=0, searchCur=[];
+
+  function openSearch(){
+    searchPanel.classList.add("open"); searchOverlay.classList.add("open");
+    renderSearch(""); setTimeout(function(){ searchInput.focus(); }, 60);
+  }
+  function closeSearch(){
+    searchPanel.classList.remove("open"); searchOverlay.classList.remove("open");
+    searchInput.value="";
+  }
+  function renderSearch(q){
+    q=(q||"").trim().toLowerCase();
+    var list = q ? SEARCH_INDEX.filter(function(i){
+      return (i.t+" "+i.s+" "+i.k).toLowerCase().indexOf(q)>-1;
+    }) : SEARCH_INDEX.slice(0,6);
+    searchCur=list; searchSel=0;
+    if(!list.length){
+      searchResults.innerHTML='<div class="search-empty">Geen resultaten voor &ldquo;'+q+'&rdquo;. Probeer &ldquo;bulk&rdquo;, &ldquo;creatine&rdquo; of een productnaam.</div>';
+      return;
+    }
+    var html='<div class="search-hint">'+(q?"Resultaten":"Populair")+'</div>';
+    list.forEach(function(i,idx){
+      html+='<div class="search-item'+(idx===0?" sel":"")+'" data-idx="'+idx+'">'+
+        (i.img?'<img src="'+i.img+'" alt="">':'')+
+        '<div><div class="si-title">'+i.t+'</div><div class="si-sub">'+i.s+'</div></div></div>';
+    });
+    searchResults.innerHTML=html;
+  }
+  function gotoSearch(i){
+    if(!i) return;
+    closeSearch();
+    if(window.location.hash===i.h){ router(); } else { window.location.hash=i.h; }
+    if(typeof i.f === "number"){ setTimeout(function(){ state.selectedFlavorIndex=i.f; renderProductPage(); },0); }
+  }
+  document.getElementById("searchToggle").addEventListener("click", openSearch);
+  document.getElementById("searchClose").addEventListener("click", closeSearch);
+  searchOverlay.addEventListener("click", closeSearch);
+  searchInput.addEventListener("input", function(){ renderSearch(this.value); });
+  searchInput.addEventListener("keydown", function(e){
+    if(e.key==="Enter"){ e.preventDefault(); gotoSearch(searchCur[searchSel]); }
+    else if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+      e.preventDefault();
+      if(!searchCur.length) return;
+      searchSel=(searchSel+(e.key==="ArrowDown"?1:-1)+searchCur.length)%searchCur.length;
+      var items=searchResults.querySelectorAll(".search-item");
+      items.forEach(function(el,ix){ el.classList.toggle("sel", ix===searchSel); });
+    }
+  });
+  searchResults.addEventListener("click", function(e){
+    var el=e.target.closest ? e.target.closest(".search-item") : null;
+    if(!el) return;
+    gotoSearch(searchCur[parseInt(el.getAttribute("data-idx"),10)]);
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key==="Escape"){ closeSearch(); }
+    if((e.key==="k"||e.key==="K") && (e.metaKey||e.ctrlKey)){ e.preventDefault(); openSearch(); }
+  });
+
+  /* ---------- VOLUME PRICING TABLE ---------- */
+  var volumePricingBody = document.getElementById("volumePricingBody");
+  if(volumePricingBody){
+    VOLUME_TIERS.forEach(function(tier, idx){
+      var examplePrice = EAA_RRP * (1 - tier.pct/100);
+      var row = document.createElement("tr");
+      if(idx === VOLUME_TIERS.length - 1){ row.className = "best-value"; }
+      row.innerHTML =
+        "<td>" + tier.range + "</td>" +
+        "<td class=\"savings\">" + (tier.pct === 0 ? "RRP" : "-" + tier.pct + "%") + "</td>" +
+        "<td>" + fmtPrice(examplePrice) + " / unit</td>";
+      volumePricingBody.appendChild(row);
+    });
+  }
+
+  /* ---------- REQUEST A QUOTE FORM ---------- */
+  var quoteProductSelect = document.getElementById("quoteProduct");
+  if(quoteProductSelect){
+    PRODUCTS.forEach(function(p){
+      var opt = document.createElement("option");
+      opt.value = p.id;
+      opt.textContent = p.name;
+      quoteProductSelect.appendChild(opt);
+    });
+  }
+  var quoteForm = document.getElementById("quoteForm");
+  var quoteConfirm = document.getElementById("quoteConfirm");
+  if(quoteForm){
+    quoteForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      sendMail(quoteForm, "Nieuwe offerteaanvraag");
+      quoteConfirm.classList.add("show");
+      showToast("Offerteaanvraag verstuurd");
+      quoteForm.reset();
+    });
+  }
+
+  /* ---------- CONTACT FORM ---------- */
+  var contactForm = document.getElementById("contactForm");
+  if(contactForm){
+    contactForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      sendMail(contactForm, "Nieuw contactbericht");
+      showToast("Bericht verstuurd. We reageren snel.");
+      contactForm.reset();
+    });
+  }
+
+  /* ---------- TRACK ORDER FORM ---------- */
+  var trackForm = document.getElementById("trackForm");
+  var trackStatus = document.getElementById("trackStatus");
+  if(trackForm){
+    trackForm.addEventListener("submit", function(e){
+      e.preventDefault();
+      trackStatus.classList.add("show");
+      showToast("Bestelstatus opgehaald");
+    });
+  }
+
+  /* ---------- INIT ---------- */
+  renderProductPage();
+  renderCart();
+  router();
+})();
+</script>
+
+</body>
+</html>
